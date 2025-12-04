@@ -1,0 +1,35 @@
+<!-- User list template -->
+<h1>List</h1>
+
+<div>
+<?php
+$User_m = new UserManager;
+$tab_users = $User_m->findAll();
+
+foreach($tab_users as $user){ ?>
+
+<tr>
+    <td> <?= $user['id'] ?> </td>
+    <td> <?= $user['first_name'] ?> </td>
+    <td> <?= $user['last_name'] ?> </td>
+    <td> <?= $user['email'] ?> </td>
+    <td>
+        <a href="?route=delete_user&id=<?= $user['id'] ?>" class="btn btn-danger"><scan class="bi-trash-fill">DELETE</scan></a>
+    </td>
+    <td>
+        <a href="?route=show_user&id=<?= $user['id'] ?>" class="btn btn-danger"><scan class="bi-trash-fill">SHOW</scan></a>
+    </td>
+    <td>
+        <a href="?route=update_user&id=<?= $user['id'] ?>" class="btn btn-danger"><scan class="bi-trash-fill">UPDATE</scan></a>
+    </td>
+</tr>
+
+<?php } ?>
+</div>
+
+<style>
+    div {
+        display: flex;
+        flex-direction: column;
+    }
+</style>

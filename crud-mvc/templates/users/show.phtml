@@ -1,0 +1,16 @@
+<!-- User show template -->
+
+<?php
+$id = $_GET['id'];
+$um = new UserManager;
+$user = $um->findOne($id);
+?>
+
+<h1>Show</h1>
+
+<tr>
+    <td> <?= $user->getID() ?> </td>
+    <td> <?= $user->getfirstName() ?> </td>
+    <td> <?= $user->getlastName() ?> </td>
+    <td> <?= $user->getEmail() ?> </td>
+</tr>
